@@ -1,88 +1,290 @@
-```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>KMP Pattern Matching</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            width: 800px;
-            margin: 40px auto;
-        }
+<title>KMP Pattern Matching Visualizer</title>
 
-        textarea {
-            width: 100%;
-            height: 150px;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-        input[type=text] {
-            width: 100%;
-            padding: 8px;
-        }
+<style>
 
-        button {
-            margin-top: 10px;
-            padding: 10px 20px;
-        }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
 
-        .result {
-            margin-top: 20px;
-            padding: 15px;
-            background: #f4f4f4;
-            border-radius: 5px;
-        }
-    </style>
+body{
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+    min-height:100vh;
+    padding:30px;
+    color:white;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.35);
+}
+
+h1{
+    text-align:center;
+    font-size:2.5rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#cbd5e1;
+    margin-bottom:30px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+textarea,
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    margin-bottom:20px;
+    font-size:15px;
+}
+
+textarea{
+    min-height:180px;
+    resize:vertical;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#38bdf8;
+    color:#0f172a;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+.result-grid{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.box{
+    background:rgba(255,255,255,0.12);
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.box h3{
+    margin-bottom:10px;
+}
+
+.box p{
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+.success{
+    border-left:5px solid #22c55e;
+}
+
+.algorithm-info{
+    margin-top:30px;
+    padding:25px;
+    border-radius:15px;
+    background:rgba(56,189,248,0.15);
+}
+
+.algorithm-info h2{
+    margin-bottom:15px;
+}
+
+.algorithm-info p{
+    line-height:1.8;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#38bdf8;
+    color:#0f172a;
+}
+
+table th,
+table td{
+    padding:12px;
+    border:1px solid rgba(255,255,255,0.2);
+    text-align:center;
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#cbd5e1;
+}
+
+</style>
 </head>
 
 <body>
 
-    <h1>KMP Pattern Matching Algorithm</h1>
+<div class="container">
 
-    <form method="POST">
+<div class="card">
 
-        <label>Enter Text</label><br>
-        <textarea name="text" required></textarea>
+<h1>⚡ KMP Pattern Matching Visualizer</h1>
 
-        <br><br>
+<p class="subtitle">
+Knuth–Morris–Pratt String Matching Algorithm
+</p>
 
-        <label>Enter Pattern</label><br>
-        <input type="text" name="pattern" required>
+<form method="POST">
 
-        <br><br>
+<label>Enter Text</label>
 
-        <button type="submit">Search Pattern</button>
+<textarea
+name="text"
+placeholder="Enter text here..."
+required></textarea>
 
-    </form>
+<label>Enter Pattern</label>
 
-    {% if execution_time is not none %}
+<input
+type="text"
+name="pattern"
+placeholder="Enter pattern..."
+required>
 
-    <div class="result">
+<button type="submit">
+Search Using KMP 🚀
+</button>
 
-        <h2>Result</h2>
+</form>
 
-        {% if result %}
-            <p>
-                <strong>Pattern Found At Index(es):</strong>
-                {{ result|join(', ') }}
-            </p>
-        {% else %}
-            <p><strong>Pattern Not Found</strong></p>
-        {% endif %}
+{% if execution_time is not none %}
 
-        <p><strong>Text Length:</strong> {{ txt_length }}</p>
+<div class="result-grid">
 
-        <p><strong>Pattern Length:</strong> {{ pat_length }}</p>
+<div class="box success">
+<h3>Matches Found</h3>
+<p>{{ matches }}</p>
+</div>
 
-        <p>
-            <strong>Execution Time:</strong>
-            {{ execution_time }} seconds
-        </p>
+<div class="box">
+<h3>Pattern Position(s)</h3>
+<p>
+{% if result %}
+{{ result|join(', ') }}
+{% else %}
+Not Found
+{% endif %}
+</p>
+</div>
 
-    </div>
+<div class="box">
+<h3>Text Length</h3>
+<p>{{ txt_length }}</p>
+</div>
 
-    {% endif %}
+<div class="box">
+<h3>Pattern Length</h3>
+<p>{{ pat_length }}</p>
+</div>
+
+<div class="box">
+<h3>Execution Time</h3>
+<p>{{ "%.8f"|format(execution_time) }} s</p>
+</div>
+
+</div>
+
+{% endif %}
+
+<div class="algorithm-info">
+
+<h2>🧠 Why KMP is Better Than Naive Search?</h2>
+
+<p>
+KMP uses a preprocessing technique called the Longest Prefix Suffix (LPS)
+array. Instead of rechecking characters after a mismatch, KMP intelligently
+uses previous matching information to skip unnecessary comparisons.
+This makes KMP significantly faster for large text datasets.
+</p>
+
+<table>
+
+<tr>
+<th>Feature</th>
+<th>Naive Search</th>
+<th>KMP Search</th>
+</tr>
+
+<tr>
+<td>Worst Case Complexity</td>
+<td>O(n × m)</td>
+<td>O(n + m)</td>
+</tr>
+
+<tr>
+<td>Uses Preprocessing</td>
+<td>No</td>
+<td>Yes (LPS Array)</td>
+</tr>
+
+<tr>
+<td>Repeated Comparisons</td>
+<td>Many</td>
+<td>Minimal</td>
+</tr>
+
+<tr>
+<td>Large Dataset Performance</td>
+<td>Slower</td>
+<td>Faster</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="footer">
+Built with Flask • KMP Algorithm • Deployed on Vercel
+</div>
+
+</div>
+
+</div>
 
 </body>
 </html>
-```
