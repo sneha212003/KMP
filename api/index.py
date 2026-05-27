@@ -5,6 +5,7 @@ app = Flask(__name__, template_folder="../templates")
 
 
 def computeLPSArray(pat):
+
     m = len(pat)
     lps = [0] * m
 
@@ -12,11 +13,15 @@ def computeLPSArray(pat):
     i = 1
 
     while i < m:
+
         if pat[i] == pat[length]:
+
             length += 1
             lps[i] = length
             i += 1
+
         else:
+
             if length != 0:
                 length = lps[length - 1]
             else:
@@ -27,6 +32,7 @@ def computeLPSArray(pat):
 
 
 def KMPSearch(pat, txt):
+
     m = len(pat)
     n = len(txt)
 
@@ -34,6 +40,7 @@ def KMPSearch(pat, txt):
 
     i = 0
     j = 0
+
     positions = []
 
     while i < n:
@@ -58,22 +65,28 @@ def KMPSearch(pat, txt):
 
 @app.route("/", methods=["GET", "POST"])
 def home():
+
     result = []
     execution_time = None
     txt_length = None
     pat_length = None
+    matches = 0
 
     if request.method == "POST":
+
         txt = request.form["text"]
         pat = request.form["pattern"]
 
         stime = time.time()
+
         result = KMPSearch(pat, txt)
+
         etime = time.time()
 
         execution_time = etime - stime
         txt_length = len(txt)
         pat_length = len(pat)
+        matches = len(result)
 
     return render_template(
         "index.html",
@@ -81,9 +94,11 @@ def home():
         execution_time=execution_time,
         txt_length=txt_length,
         pat_length=pat_length,
+        matches=matches
     )
 
 
 app = app
+
 if __name__ == "__main__":
     app.run(debug=True)
