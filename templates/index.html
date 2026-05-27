@@ -1,0 +1,88 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KMP Pattern Matching</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            width: 800px;
+            margin: 40px auto;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+        }
+
+        input[type=text] {
+            width: 100%;
+            padding: 8px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f4f4f4;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>KMP Pattern Matching Algorithm</h1>
+
+    <form method="POST">
+
+        <label>Enter Text</label><br>
+        <textarea name="text" required></textarea>
+
+        <br><br>
+
+        <label>Enter Pattern</label><br>
+        <input type="text" name="pattern" required>
+
+        <br><br>
+
+        <button type="submit">Search Pattern</button>
+
+    </form>
+
+    {% if execution_time is not none %}
+
+    <div class="result">
+
+        <h2>Result</h2>
+
+        {% if result %}
+            <p>
+                <strong>Pattern Found At Index(es):</strong>
+                {{ result|join(', ') }}
+            </p>
+        {% else %}
+            <p><strong>Pattern Not Found</strong></p>
+        {% endif %}
+
+        <p><strong>Text Length:</strong> {{ txt_length }}</p>
+
+        <p><strong>Pattern Length:</strong> {{ pat_length }}</p>
+
+        <p>
+            <strong>Execution Time:</strong>
+            {{ execution_time }} seconds
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</body>
+</html>
+```
